@@ -35,24 +35,18 @@ export class GildedRose {
 
   private updateItem(item: Item): void {
     if (item.name !== AGED_BRIE && item.name !== BACKSTAGE_PASSES) {
-      if (item.quality > MIN_QUALITY) {
-        if (item.name !== SULFURAS) {
-          item.quality = item.quality - 1;
-        }
+      if (item.name !== SULFURAS) {
+        this.decreaseQuality(item);
       }
     } else {
       if (item.quality < MAX_QUALITY) {
-        item.quality = item.quality + 1;
+        this.increaseQuality(item);
         if (item.name === BACKSTAGE_PASSES) {
           if (item.sellIn < BACKSTAGE_FIRST_INCREASE_THRESHOLD) {
-            if (item.quality < MAX_QUALITY) {
-              item.quality = item.quality + 1;
-            }
+            this.increaseQuality(item);
           }
           if (item.sellIn < BACKSTAGE_SECOND_INCREASE_THRESHOLD) {
-            if (item.quality < MAX_QUALITY) {
-              item.quality = item.quality + 1;
-            }
+            this.increaseQuality(item);
           }
         }
       }
@@ -61,21 +55,25 @@ export class GildedRose {
       item.sellIn = item.sellIn - 1;
     }
     if (item.sellIn < 0) {
-      if (item.name !== AGED_BRIE) {
-        if (item.name !== BACKSTAGE_PASSES) {
-          if (item.quality > MIN_QUALITY) {
-            if (item.name !== SULFURAS) {
-              item.quality = item.quality - 1;
-            }
-          }
-        } else {
-          item.quality = MIN_QUALITY;
-        }
-      } else {
-        if (item.quality < MAX_QUALITY) {
-          item.quality = item.quality + 1;
-        }
+      if (item.name === AGED_BRIE) {
+        this.increaseQuality(item);
+      } else if (item.name === BACKSTAGE_PASSES) {
+        item.quality = MIN_QUALITY;
+      } else if (item.name !== SULFURAS) {
+        this.decreaseQuality(item);
       }
+    }
+  }
+
+  private increaseQuality(item: Item): void {
+    if (item.quality < MAX_QUALITY) {
+      item.quality = item.quality + 1;
+    }
+  }
+
+  private decreaseQuality(item: Item): void {
+    if (item.quality > MIN_QUALITY) {
+      item.quality = item.quality - 1;
     }
   }
 }
