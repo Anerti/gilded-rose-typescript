@@ -74,6 +74,22 @@ describe('Gilded Rose', () => {
     expect(updatedItem(BACKSTAGE_PASSES, 0, 20).quality).toBe(0);
   });
 
+  it('degrades a conjured item twice as fast as a normal item', () => {
+    const item = updatedItem('Conjured Mana Cake', 3, 6);
+
+    expect(item.sellIn).toBe(2);
+    expect(item.quality).toBe(4);
+  });
+
+  it('degrades a conjured item by four after the sell date', () => {
+    expect(updatedItem('Conjured Mana Cake', 0, 10).quality).toBe(6);
+  });
+
+  it('never makes the quality of a conjured item negative', () => {
+    expect(updatedItem('Conjured Mana Cake', 3, 1).quality).toBe(0);
+    expect(updatedItem('Conjured Mana Cake', 0, 3).quality).toBe(0);
+  });
+
   it('updates every item of the inventory and returns them', () => {
     const items = [new Item('+5 Dexterity Vest', 10, 20), new Item('Aged Brie', 2, 0)];
 
